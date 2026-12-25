@@ -321,6 +321,11 @@
             color: #FAF4E8;
         }
 
+        /* Warm Editorial Color Grading for Concept Photos */
+        .themed-photo {
+            filter: contrast(1.06) saturate(1.08) sepia(0.1);
+        }
+
         /* Responsive Breakpoints */
         @media (max-width: 1024px) {
             #brand-logo { font-size: 10rem; }
@@ -350,7 +355,7 @@
 
         <div class="icon-menu-row" id="menu-row">
             <!-- Position 1: Journey -->
-            <div class="icon-wrapper" onclick="openJourneyModal()">
+            <div class="icon-wrapper" onclick="openModal('journey-modal')">
                 <div class="icon-square">
                     <img src="icon3.jpg" alt="Journey">
                 </div>
@@ -358,7 +363,7 @@
             </div>
 
             <!-- Position 2: Concept -->
-            <div class="icon-wrapper">
+            <div class="icon-wrapper" onclick="openModal('concept-modal')">
                 <div class="icon-square">
                     <img src="unnamed (1).jpg" alt="Concept">
                 </div>
@@ -378,7 +383,7 @@
     <!-- FULL SCREEN JOURNEY PAGE -->
     <div class="modal-overlay" id="journey-modal">
         <div class="full-page-container">
-            <button class="close-btn" onclick="closeJourneyModal()">&times;</button>
+            <button class="close-btn" onclick="closeModal('journey-modal')">&times;</button>
             
             <h1 class="page-title">The Journey</h1>
 
@@ -416,6 +421,47 @@
         </div>
     </div>
 
+    <!-- FULL SCREEN CONCEPT PAGE -->
+    <div class="modal-overlay" id="concept-modal">
+        <div class="full-page-container">
+            <button class="close-btn" onclick="closeModal('concept-modal')">&times;</button>
+            
+            <h1 class="page-title">The Concept</h1>
+
+            <!-- Top Row: Large Image + Main Paragraph -->
+            <div class="hero-block">
+                <div class="hero-img-card">
+                    <img src="concept1.jpg" class="themed-photo" alt="Traditional textile heritage and movement">
+                </div>
+                <div class="hero-text">
+                    Inspired by the centuries-old South Asian craft of Ralli patchwork, our concept reimagines circular fashion through cultural heritage. Rather than letting textile remnants and discarded fabrics end up in landfills, RALLI treats every scrap as raw material with a story—uniting bold traditional artistry with modern, zero-waste silhouettes.
+                </div>
+            </div>
+
+            <!-- Bottom Row: 2 Split Columns -->
+            <div class="bottom-grid">
+                <div class="sub-block">
+                    <div class="sub-img-card">
+                        <img src="concept2.jpg" class="themed-photo" alt="Vibrant reclaimed textiles">
+                    </div>
+                    <div class="sub-text">
+                        <strong>Reclaimed Textiles:</strong> We rescue surplus fabric cuts, deadstock weaves, and pre-loved garments—giving rich colors and intricate patterns a second life.
+                    </div>
+                </div>
+
+                <div class="sub-block">
+                    <div class="sub-img-card">
+                        <img src="concept3.jpg" class="themed-photo" alt="Artisanal weaving and handcraft">
+                    </div>
+                    <div class="sub-text">
+                        <strong>Artisanal Handcraft:</strong> Every piece honors slow, deliberate hand-weaving and patchwork techniques, turning mindful craftsmanship into contemporary design.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
     <script>
         function revealDashboard() {
             const logo = document.getElementById('brand-logo');
@@ -425,12 +471,12 @@
             menuRow.classList.add('visible');
         }
 
-        function openJourneyModal() {
-            document.getElementById('journey-modal').classList.add('active');
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
         }
 
-        function closeJourneyModal() {
-            document.getElementById('journey-modal').classList.remove('active');
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
         }
     </script>
 
