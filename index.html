@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -17,7 +17,7 @@
 
         html, body {
             width: 100%;
-            height: 100%;
+            min-height: 100%;
             background-image: url('background.jpg');
             background-size: cover;
             background-position: center;
@@ -31,7 +31,7 @@
         }
 
         .section-view {
-            width: 100vw;
+            width: 100%;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -196,9 +196,12 @@
             overflow-y: auto;
         }
 
-        /* Distinct Terracotta Background for Concept Page */
         #concept-modal {
             background-color: #7A3528;
+        }
+
+        #role-modal {
+            background-color: #3A2623;
         }
 
         .modal-overlay.active {
@@ -216,3 +219,297 @@
             display: flex;
             flex-direction: column;
             gap: 40px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #FAF4E8;
+            font-size: 2rem;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(0, 0, 0, 0.4);
+            transform: scale(1.05);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #FAF4E8;
+            border-bottom: 2px solid rgba(250, 244, 232, 0.3);
+            padding-bottom: 15px;
+            margin-bottom: 10px;
+        }
+
+        .hero-block {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(250, 244, 232, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .hero-img-card {
+            width: 100%;
+            height: 380px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(250, 244, 232, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #FAF4E8;
+            font-weight: 400;
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .sub-block {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(250, 244, 232, 0.25);
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .sub-img-card {
+            width: 180px;
+            height: 180px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(250, 244, 232, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .sub-img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sub-text {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #FAF4E8;
+        }
+
+        .themed-photo {
+            filter: contrast(1.06) saturate(1.08) sepia(0.12);
+        }
+
+        @media (max-width: 1024px) {
+            #brand-logo { font-size: 10rem; }
+            .icon-wrapper { max-width: 380px; }
+            .hero-block { grid-template-columns: 1fr; }
+            .hero-img-card { height: 300px; }
+            .bottom-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            #brand-logo { font-size: 7rem !important; }
+            .icon-menu-row { flex-direction: column; width: 100%; }
+            .sub-block { flex-direction: column; text-align: center; }
+            .sub-img-card { width: 100%; height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="section-view">
+        <h1 id="brand-logo" onclick="revealDashboard()">
+            <span class="logo-container">
+                <span class="urdu-text">رَلی</span>
+                <span class="custom-dot"></span>
+            </span>
+        </h1>
+
+        <div class="icon-menu-row" id="menu-row">
+            <div class="icon-wrapper" onclick="openModal('journey-modal')">
+                <div class="icon-square">
+                    <img src="icon3.jpg" alt="Journey">
+                </div>
+                <span class="icon-label">Journey</span>
+            </div>
+
+            <div class="icon-wrapper" onclick="openModal('concept-modal')">
+                <div class="icon-square">
+                    <img src="unnamed (1).jpg" alt="Concept">
+                </div>
+                <span class="icon-label">Concept</span>
+            </div>
+
+            <div class="icon-wrapper" onclick="openModal('role-modal')">
+                <div class="icon-square">
+                    <img src="unnamed.jpg" alt="Your Role">
+                </div>
+                <span class="icon-label">Your Role</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JOURNEY -->
+    <div class="modal-overlay" id="journey-modal">
+        <div class="full-page-container">
+            <button class="close-btn" onclick="closeModal('journey-modal')">&times;</button>
+            <h1 class="page-title">The Journey</h1>
+
+            <div class="hero-block">
+                <div class="hero-img-card">
+                    <img src="Screenshot 2026-09-14 8.20.23 AM.png" alt="Innovation Spark entry showcase">
+                </div>
+                <div class="hero-text">
+                    RALLI began in 2024 with a bold mission: turning forgotten materials into conscious design. We debuted our concept at the Innovation Spark 2024 competition, featuring five distinct garments crafted entirely from reclaimed fabrics alongside a statement dress built from recycled newspaper. Driven by a clear vision to redefine sustainable fashion, our presentation earned first place—igniting a commitment to take this movement even further.
+                </div>
+            </div>
+
+            <div class="bottom-grid">
+                <div class="sub-block">
+                    <div class="sub-img-card">
+                        <img src="sitting.JPG" alt="Sitting showcase">
+                    </div>
+                    <div class="sub-text">
+                        Every piece was designed to demonstrate that luxury and sustainability can seamlessly coexist through creative repurposing.
+                    </div>
+                </div>
+
+                <div class="sub-block">
+                    <div class="sub-img-card">
+                        <img src="Screenshot 2026-09-14 11.46.19 AM.png" alt="Garment design showcase">
+                    </div>
+                    <div class="sub-text">
+                        From eco-conscious accessories to non-conventional garments, our approach focuses on transforming everyday waste into wearable art.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONCEPT -->
+    <div class="modal-overlay" id="concept-modal">
+        <div class="full-page-container">
+            <button class="close-btn" onclick="closeModal('concept-modal')">&times;</button>
+            <h1 class="page-title">The Concept</h1>
+
+            <div class="hero-block">
+                <div class="hero-img-card">
+                    <img src="concept1.jpg" class="themed-photo" alt="Traditional textile heritage and movement">
+                </div>
+                <div class="hero-text">
+                    RALLI takes its name from the traditional South Asian art of patchwork—stitching old, worn fabrics together into something bold and full of life. Instead of treating leftover scraps and discarded clothes as waste, we see them as the starting point. Every piece brings together familiar cultural craft and modern silhouettes, proving that clothes don't need to be brand new from a factory to feel special.
+                </div>
+            </div>
+
+            <div class="bottom-grid">
+                <div class="sub-block">
+                    <div class="sub-img-card">
+                        <img src="concept2.jpg" class="themed-photo" alt="Vibrant reclaimed textiles">
+                    </div>
+                    <div class="sub-text">
+                        <strong>Nothing Wasted:</strong> We work with factory offcuts, deadstock fabrics, and pre-loved textiles—keeping rich colors and patterns out of landfills and in your wardrobe.
+                    </div>
+                </div>
+
+                <div class="sub-block">
+                    <div class="sub-img-card">
+                        <img src="concept3.jpg" class="themed-photo" alt="Artisanal weaving and handcraft">
+                    </div>
+                    <div class="sub-text">
+                        <strong>Made by Hand:</strong> Real hand-weaving and patchwork take time. By leaning into slow, careful craftsmanship, every garment ends up slightly different from the next.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YOUR ROLE -->
+    <div class="modal-overlay" id="role-modal">
+        <div class="full-page-container">
+            <button class="close-btn" onclick="closeModal('role-modal')">&times;</button>
+            <h1 class="page-title">Your Role</h1>
+
+            <div class="hero-block">
+                <div class="hero-img-card">
+                    <!-- Replace profile.jpg with your actual photo filename -->
+                    <img src="profile.jpg" alt="Founder portrait">
+                </div>
+                <div class="hero-text">
+                    <strong>Founder</strong> — I started RALLI to shape the creative direction, pitch decks, visual identity, and web presence from the ground up.
+                </div>
+            </div>
+
+            <div class="bottom-grid">
+                <div class="sub-block">
+                    <div class="sub-text">
+                        <strong>Where RALLI Is Going:</strong> Add your specific next steps here (e.g., first small-batch drop, artisan partnerships, or digital lookbooks).
+                    </div>
+                </div>
+
+                <div class="sub-block">
+                    <div class="sub-text">
+                        <strong>Why It Matters:</strong> Keep testing circular materials and building a brand that holds up outside a competition room.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealDashboard() {
+            const logo = document.getElementById('brand-logo');
+            const menuRow = document.getElementById('menu-row');
+            logo.classList.add('hidden');
+            menuRow.classList.add('visible');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach((el) => {
+                    el.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
